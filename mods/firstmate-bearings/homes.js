@@ -3,7 +3,8 @@
 export const SCRIPT = "bin/fm-bearings-snapshot.sh";
 
 // A candidate is one folder on one machine that holds an open pane.
-// `machine` is null for this computer.
+// `machine` is null for this computer. When several spaces hold the folder, the candidate keeps the space
+// with the highest nameRank, and the first one found on a tie.
 export function findCandidates(spaces, panes) {
   const spaceOfTab = new Map();
   for (const space of spaces) for (const tab of space.tabs ?? []) spaceOfTab.set(tab.id, space);
@@ -14,12 +15,23 @@ export function findCandidates(spaces, panes) {
     if (!pane.cwd || pane.mod || !space) continue;
     const machine = space.machine ?? null;
     const key = homeKey(machine, pane.cwd);
+    const rank = nameRank(space, pane);
     const known = candidates.get(key);
-    if (known?.named || (known && !space.named)) continue;
-    candidates.set(key, { key, machine, folder: pane.cwd, spaceName: space.name, named: space.named });
+    if (known && known.rank >= rank) continue;
+    candidates.set(key, { key, machine, folder: pane.cwd, spaceName: space.name, named: space.named, rank });
   }
   return [...candidates.values()];
 }
+
+// How well a pane's space names its home: an agent pane first, then a named space.
+function nameRank(space, pane) {
+  const agentRank = isAgentPane(pane) ? 2 : 0;
+  const namedRank = space.named ? 1 : 0;
+  return agentRank + namedRank;
+}
+
+// Any agent counts, whatever its program: Herdr marks it as an agent or it reports a status.
+const isAgentPane = (pane) => pane.program?.agent === true || pane.status != null;
 
 export const homeKey = (machine, folder) => JSON.stringify([machine, folder]);
 

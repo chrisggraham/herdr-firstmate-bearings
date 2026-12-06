@@ -22,6 +22,20 @@ test("duplicates collapse by machine and folder, preferring a named space", () =
   assert.equal(candidates[0].spaceName, "crew");
 });
 
+test("an agent pane names the home over a plain shell in an earlier named space", () => {
+  const twoNamed = [...spaces, { id: "s4", name: "ops", named: true, machine: null, tabs: [{ id: "t5" }] }];
+  const shell = { key: "shell", agent: false };
+  const agent = { key: "agent", agent: true };
+  const panes = [pane("t1", "/work/crew", { program: shell, status: null }), pane("t5", "/work/crew", { program: agent, status: "idle" })];
+  assert.equal(findCandidates(twoNamed, panes)[0].spaceName, "ops");
+});
+
+test("an agent pane is found by its status alone, and wins over a named space", () => {
+  const program = { key: "program", agent: false };
+  const panes = [pane("t1", "/work/crew", { program, status: null }), pane("t3", "/work/crew", { program, status: "working" })];
+  assert.equal(findCandidates(spaces, panes)[0].spaceName, "alpha");
+});
+
 test("empty folders, mod panes and panes outside any space are skipped", () => {
   const panes = [pane("t1", null), pane("t1", ""), pane("t1", "/work/x", { mod: "files" }), pane("gone", "/work/y")];
   assert.deepEqual(findCandidates(spaces, panes), []);
