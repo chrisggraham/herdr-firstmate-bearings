@@ -592,9 +592,10 @@ export default class FirstmateBearings extends View {
   }
 
   // The list of the repo select: "All repos" and each repo with its card count. A name wider than the panel is cut.
+  // A scroll area can shrink to nothing, so the list keeps its content height up to its cap.
   repoList(options, t) {
     const entries = [{ repo: ALL_REPOS, text: "All repos", count: null }, ...options.map((o) => ({ repo: o.repo, text: o.repo, count: o.count }))];
-    return v_flex().id("filter-repo-list").track_focus(this.repoListFocus).mt(4).p(4).gap(2).min_w(REPO_LIST_MIN_WIDTH).max_w(Math.max(REPO_LIST_MIN_WIDTH, (this.width ?? DEFAULT_PANEL_WIDTH) - 20))
+    return v_flex().id("filter-repo-list").track_focus(this.repoListFocus).flex_none().mt(4).p(4).gap(2).min_w(REPO_LIST_MIN_WIDTH).max_w(Math.max(REPO_LIST_MIN_WIDTH, (this.width ?? DEFAULT_PANEL_WIDTH) - 20))
       .max_h(REPO_LIST_MAX_HEIGHT).overflow_y_scrollbar().rounded(8).border_1().border_color(t.border).bg(t.popover).shadow_md()
       .children(entries.map((entry, i) => h_flex().id(`filter-repo-${i}`).px(8).py(5).gap(8).items_center().rounded(5).cursor_pointer()
         .hover((s) => s.bg(t.hover)).bg(entry.repo === this.repo ? t.hover : t.popover)
