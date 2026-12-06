@@ -22,11 +22,11 @@ test("duplicates collapse by machine and folder, preferring a named space", () =
   assert.equal(candidates[0].spaceName, "crew");
 });
 
-test("an agent pane names the home over a plain shell in an earlier named space", () => {
+test("a pane Herdr marks as an agent names the home over a plain shell in an earlier named space", () => {
   const twoNamed = [...spaces, { id: "s4", name: "ops", named: true, machine: null, tabs: [{ id: "t5" }] }];
   const shell = { key: "shell", agent: false };
   const agent = { key: "agent", agent: true };
-  const panes = [pane("t1", "/work/crew", { program: shell, status: null }), pane("t5", "/work/crew", { program: agent, status: "idle" })];
+  const panes = [pane("t1", "/work/crew", { program: shell, status: null }), pane("t5", "/work/crew", { program: agent, status: null })];
   assert.equal(findCandidates(twoNamed, panes)[0].spaceName, "ops");
 });
 
