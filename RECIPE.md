@@ -23,7 +23,7 @@ A **Firstmate** button in the tab bar opens a sidebar panel. The panel lists ope
 - `mods/firstmate-bearings/homes.js`: candidates, dedupe and names. No Herdr calls.
 - `mods/firstmate-bearings/bearings.js`: parse, schema check and sections. No Herdr calls.
 - `mods/firstmate-bearings/main.js`: the view, the picker (picks kept per space in `localStorage`), timers and `exec`.
-- `mod.json`: `{"place": "none", "title": "Firstmate Bearings"}`.
+- `mod.json`: `{"place": "none", "title": "Firstmate Bearings", "version": "0.1.0", "herdr_version": "0.1.21"}`.
 
 ## Install into the user's Herdr
 
