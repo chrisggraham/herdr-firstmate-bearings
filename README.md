@@ -96,3 +96,4 @@ Pull this repo again. Herdr reloads the mod.
 - `npm test` runs `node --test`.
 - `herdr-app check mods/firstmate-bearings` checks the mod.
 - `docs/design.md` describes the data contract, discovery and display. `docs/fields.md` lists the fields.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) says what a pull request needs to merge.
